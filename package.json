@@ -1,8 +1,8 @@
 {
   "name": "react-ultra-language",
   "author": "IBRAIMOV ERLAN",
-  "version": "1.0.1",
-  "description": "A lightweight language management library for React + Vite projects. Add new languages just by creating a new folder — no config changes needed.",
+  "version": "1.0.3",
+  "description": "A lightweight language management library for React + Vite projects. Add new languages by creating a new folder — no configuration changes required.",
   "keywords": [
     "react",
     "vite",
