@@ -1,6 +1,6 @@
 # react-ultra-language
 
-A lightweight language/i18n management library for React + Vite projects. Add new languages just by creating a new folder — no config changes needed.
+A lightweight language management library for React + Vite projects. Add new languages just by creating a new folder — no config changes needed.
 
 ## Installation
 
@@ -20,10 +20,13 @@ export default defineConfig({
   plugins: [
     ultraLanguage({
       Dir: "/src/Language",
+      defaultLang: "en",
     }),
   ],
 });
 ```
+
+`defaultLang` sets which language is used by default when the app first loads (before the user picks one). If omitted, it falls back to the library's built-in default.
 
 ## Folder structure
 
@@ -32,10 +35,6 @@ Inside your `Language` directory, create one folder per language. Each language 
 ```
 src/Language/
 ├── en/
-│   ├── home.ts
-│   ├── about.ts
-│   └── common.ts
-├── uz/
 │   ├── home.ts
 │   ├── about.ts
 │   └── common.ts
@@ -51,15 +50,6 @@ Example `src/Language/en/home.ts`:
 export default {
   title: "Welcome",
   subtitle: "This is the home page",
-};
-```
-
-Example `src/Language/uz/home.ts`:
-
-```typescript
-export default {
-  title: "Xush kelibsiz",
-  subtitle: "Bu bosh sahifa",
 };
 ```
 
@@ -80,7 +70,7 @@ function Home() {
       <h1>{t.title}</h1>
       <p>{t.subtitle}</p>
 
-      <button onClick={() => setLang("uz")}>UZ</button>
+      <button onClick={() => setLang("ru")}>RU</button>
       <button onClick={() => setLang("en")}>EN</button>
 
       <p>Current language: {lang}</p>
@@ -98,13 +88,15 @@ function Home() {
 | `lang`       | Currently active language code                                              |
 | `setLang`    | Function to switch the active language                                      |
 
+## Plugin options
+
+| Option        | Description                                                 |
+| ------------- | ----------------------------------------------------------- |
+| `dir`         | Path to your language directory (e.g. `/src/Language`)      |
+| `defaultLang` | Language code to use by default before the user selects one |
+
 ## Adding a new language
 
 1. Create a new folder inside `src/Language/` named with the language code (e.g. `ru/`, `fr/`).
 2. Add a `.ts` file for every page that already exists in the other language folders, using the same file names.
 3. That's it — no plugin or code changes required.
-
-## License
-
-ISC
-# react-ultra-language

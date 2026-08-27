@@ -5,7 +5,7 @@ const virtualModuleId = "ultra-language-modules";
 const resolvedVirtualModuleId = "\0" + virtualModuleId;
 
 export const ultraLanguage = (options: UltraLanguageOptions = {}): Plugin => {
-  const dir = options.Dir ?? "/src/Language";
+  const dir = options.dir ?? "/src/Language";
 
   return {
     name: "vite-plugin-react-ultra-language",
@@ -14,7 +14,9 @@ export const ultraLanguage = (options: UltraLanguageOptions = {}): Plugin => {
     },
     load(id) {
       if (id === resolvedVirtualModuleId) {
-        return `export const modules = import.meta.glob('${dir}/*/*.ts')`;
+        return `export const modules = import.meta.glob('${dir}/*/*.ts');
+        export const defaultLang = ${JSON.stringify(options.defaultLang ?? "en")};
+        `;
       }
     },
   };

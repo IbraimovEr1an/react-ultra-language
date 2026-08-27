@@ -13,7 +13,10 @@ const notify = (): void => listeners.forEach((l) => l());
 const getModules = (): Promise<ModuleMap> => {
   if (!Modules) {
     Modules = import(/* @vite-ignore */ "ultra-language-modules").then(
-      (m: any) => m.modules,
+      (m: any) => {
+        Language = m.defaultLang ?? "en";
+        return m.modules;
+      },
     );
   }
   return Modules;
@@ -39,15 +42,15 @@ const loadPage = async (page: string): Promise<Translations> => {
   const pending = padding[page];
   if (pending) return pending;
 
-  const requestLang = Language;
   const modules = await getModules();
+  const requestLang = Language;
+
   const __dirname = `/${requestLang}/${page}.ts`;
   const key = Object.keys(modules).find((k) => k.includes(__dirname));
 
   if (!key) {
-    console.warn(
-      `[react-ultra-language] topilmadi: Language/${requestLang}/${page}.ts`,
-    );
+    const txt = `[react-ultra-language] not found: Language/${requestLang}/${page}.ts`;
+    console.warn(txt);
     return Promise.resolve({});
   }
 
